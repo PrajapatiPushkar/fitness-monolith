@@ -51,8 +51,13 @@ public class ActivityService {
 
     public List<ActivityResponse> getUserActivities(String userId) {
         List<Activity> activityList = activityRepository.findByUserId(userId);
+
         return activityList.stream()
-                .map(this::mapToResponse)
+                .map(activity -> {
+                    ActivityResponse response = mapToResponse(activity);
+                    response.setCaloriesBurned(0);
+                    return response;
+                })
                 .collect(Collectors.toList());
     }
 }
